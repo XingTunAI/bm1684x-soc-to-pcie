@@ -358,7 +358,7 @@ if (rc != BM_SUCCESS) throw std::runtime_error("D2H failed");
 
 ### 接入 bm1684x-ep-demos 的单路视频入口
 
-完成基础验证后，可使用 [XingTunAI/bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos) 的统一入口。设备已部署 EP 时将 EP 设为该工程的绝对路径（例如 `EP=/userdata/1684X-EP-demo`）；首次获取时可克隆到当前用户的主目录，按仓库 README 准备依赖和资源。
+完成基础验证后，可使用 [bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos) 的统一入口。设备已部署 EP 时将 EP 设为该工程的绝对路径（例如 `EP=/userdata/1684X-EP-demo`）；首次获取时可克隆到当前用户的主目录，按仓库 README 准备依赖和资源。
 
 ```bash
 git clone https://github.com/XingTunAI/bm1684x-ep-demos.git "$HOME/bm1684x-ep-demos"

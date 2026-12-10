@@ -31,4 +31,4 @@
 
 ## 迁移验收
 
-在目标卡用相同输入复跑自己的算法，按业务容差对照结果，再测单卡吞吐和多卡分配。配套源码从 [XingTunAI/bm1684x-soc-to-pcie](https://github.com/XingTunAI/bm1684x-soc-to-pcie) 获取。参考模型从算能 [sophon-demo / YOLOv8_plus_det](https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det) 下载，文件名和完整命令见第 01 章第 1.2 节。整机多路演示见 [XingTunAI/bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos)。
+在目标卡用相同输入复跑自己的算法，按业务容差对照结果，再测单卡吞吐和多卡分配。配套源码从 [bm1684x-soc-to-pcie](https://github.com/XingTunAI/bm1684x-soc-to-pcie) 获取。参考模型从算能 [sophon-demo / YOLOv8_plus_det](https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det) 下载，文件名和完整命令见第 01 章第 1.2 节。整机多路演示见 [bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos)。
