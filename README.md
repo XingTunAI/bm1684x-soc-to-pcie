@@ -72,11 +72,60 @@ YOLO="$HOME/sophon-demo/sample/YOLOv8_plus_det"
 YOLO="$HOME/sophon-demo/sample/YOLOv8_plus_det"
 MODEL="$YOLO/models/BM1684X/yolov8s_int8_1b.bmodel"
 DEV=0
-sha256sum "$MODEL"
-bmrt_test --bmodel "$MODEL" --devid "$DEV"
+EXPECTED=b09b7c5bc0a8c18c67f839c33551ba35fa37748d10eafb6a8f9d41ee87f086b4
+printf '%s  %s\n' "$EXPECTED" "$MODEL" | sha256sum -c - &&
+  bmrt_test --bmodel "$MODEL" --devid "$DEV"
 ```
 
-本次模型的 SHA-256 为 `b09b7c5bc0a8c18c67f839c33551ba35fa37748d10eafb6a8f9d41ee87f086b4`。成功加载后，日志应显示网络 `yolov8s`、输入 `[1,3,640,640]` 和输出 `[1,8400,84]`。文件名中的 INT8 表示量化版本，本模型的输入和输出张量均为 FP32。
+校验通过时，sha256sum 显示模型路径和 `OK`。成功加载后，日志应显示网络 `yolov8s`、输入 `[1,3,640,640]` 和输出 `[1,8400,84]`。文件名中的 INT8 表示量化版本，本模型的输入和输出张量均为 FP32。
+
+#### 模型下载失败时怎样处理
+
+先看第一条与目标文件有关的错误。能看到服务器测速和压缩包大小，说明本次已连上至少一台下载服务器。随后若出现 `cannot write meta file BM1684X.tar.gz.dfss.meta`，先排查板端写入。后面的 `tar: Cannot open` 表示解压时找不到压缩包；即使脚本又打印了 `models/BM1684X download!`，仍要检查模型文件和哈希。
+
+| 日志或现象 | 检查与处理 |
+| --- | --- |
+| 无法写入 .dfss.meta | 模型包写到官方样例的 models 目录，coco.names 写到 datasets 目录。核对实际目录、已有文件的所有者、只读挂载、可用空间和 inode。可在当前账号可写的分区换一个新目录重试。 |
+| 个别服务器超时或 SSH 握手失败 | 若后续已选出候选服务器并读到文件大小，先处理后续具体报错。若所有节点持续超时，请检查板端到日志所示地址和端口的出站连接；也可在能连接的电脑上下载，再将模型复制到板端。 |
+| 重试时提示目录已存在，模型仍缺失 | 官方脚本按目录是否存在决定是否跳过下载。中断后可能留下空目录或不完整文件。可按下方命令在新目录只取参考模型，保留已有数据。 |
+
+**检查实际写入位置。** 将 YOLO 设为板端实际使用的官方样例目录。下面以模型下载为例；若报错文件是 coco.names，将 DIR 改为 "$YOLO/datasets"。若目录尚未创建，先检查其父目录是否可写。
+
+```bash
+DIR="$YOLO/models"
+(
+  cd "$DIR" || exit 1
+  pwd
+  ls -ld .
+  ls -la -- *.dfss.meta 2>/dev/null
+  df -h .
+  df -i .
+  findmnt -T . -o TARGET,OPTIONS
+  probe=$(mktemp .dfss-write-test.XXXXXX) && rm -- "$probe"
+)
+```
+
+**只重试模型包。** 迁移仓库已提供类别表和样片。若 dfss 已安装，在同一个 Bash 终端执行下列命令。BASE 默认使用主目录；若空间不足，改为有足够空间存放整个模型压缩包、且当前用户可写的分区。每次创建独立目录，无需 sudo。解包使用 GNU tar，只取本例所需的模型。
+
+```bash
+BASE="$HOME"
+WORK=$(mktemp -d "$BASE/bm1684x-model.XXXXXX") && (
+  cd "$WORK" || exit 1
+  python3 -m dfss --url=open@sophgo.com:sophon-demo/YOLOv8_plus_det/BM1684X.tar.gz &&
+    tar -xzOf BM1684X.tar.gz --wildcards --no-anchored \
+      yolov8s_int8_1b.bmodel > yolov8s_int8_1b.bmodel
+)
+```
+
+下载和解包成功后，执行下面的校验。若改用其他电脑下载，先将 .bmodel 复制到板端，再将 MODEL 设为文件在板端的实际路径。看到 `OK` 且 bmrt_test 成功后，沿用 MODEL 和 DEV 进入第 1.3 节。
+
+```bash
+MODEL="$WORK/yolov8s_int8_1b.bmodel"
+DEV=0
+EXPECTED=b09b7c5bc0a8c18c67f839c33551ba35fa37748d10eafb6a8f9d41ee87f086b4
+printf '%s  %s\n' "$EXPECTED" "$MODEL" | sha256sum -c - &&
+  bmrt_test --bmodel "$MODEL" --devid "$DEV"
+```
 
 ### 1.3 编译、运行并对照 SoC 结果
 
