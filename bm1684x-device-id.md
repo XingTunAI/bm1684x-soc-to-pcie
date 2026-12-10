@@ -28,7 +28,7 @@ bm-smi --noloop
 
 ### 从驱动注册的接口确定物理位置
 
-在 RK3588 主机上，先查驱动注册的字符设备，再沿 sysfs 的 `device` 链接查 PCIe 父设备。以下为 Linux 5.10.198、`sophon-driver 0.5.1-LTS-rk3588fix2` 的实测结果。其他版本请先确认设备类名、节点命名和 PCI 驱动名。SoC 不使用此 PCIe 查询流程。
+在 RK3588 主机上，先查驱动注册的字符设备，再沿 sysfs 的 `device` 链接查 PCIe 父设备。以下为 Linux 5.10.198、`sophon-driver 0.5.1-LTS-rk3588fix2` 的实测结果。在其他设备上，请按厂商为该机型和固件提供的驱动说明核对设备类名、节点命名和 PCI 驱动名。SoC 不使用此 PCIe 查询流程。
 
 | SDK Device ID | 字符设备 | 主号:次号 | PCIe 地址（完整 BDF） | RK3588 控制器 | 协商链路 |
 | ---: | --- | --- | --- | --- | --- |

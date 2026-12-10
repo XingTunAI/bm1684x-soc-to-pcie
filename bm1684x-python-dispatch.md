@@ -15,7 +15,7 @@
 | BM1684X SoC | Python 3.8.10 | libsophon 0.5.3，算能多媒体库 0.15.0 |
 | RK3588 + PCIe | Python 3.10.12 | libsophon 0.5.1，算能多媒体库 0.14.0，匹配内核的 PCIe 驱动 |
 
-两端均使用系统 Python 和 C++11 编译器。示例无需 pip 安装 SAIL、NumPy 或 Python OpenCV。多卡调度与推理封装可以独立选择。如果现有 Python 项目直接调用 `sophon.sail.Engine`、`sail.BMImage` 等 API，沿用原代码时仍需匹配主机架构、PCIe SDK 和 Python 版本的 [SAIL](https://github.com/sophgo/sophon-sail)。这里提供的是通过 C ABI 复用 C++ 检测器的方案。
+表中版本为两台样机的实测值。分别按设备厂商为原 SoC 和目标主机固件提供的 SDK 编译 libport.so，并与本机运行库配套使用。两端均使用系统 Python 和 C++11 编译器。示例无需 pip 安装 SAIL、NumPy 或 Python OpenCV。多卡调度与推理封装可以独立选择。如果现有 Python 项目直接调用 `sophon.sail.Engine`、`sail.BMImage` 等 API，沿用原代码时仍需匹配主机架构、PCIe SDK 和 Python 版本的 [SAIL](https://github.com/sophgo/sophon-sail)。这里提供的是通过 C ABI 复用 C++ 检测器的方案。
 
 ### 编译一次，在当前设备上验证
 
