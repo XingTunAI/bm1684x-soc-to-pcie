@@ -126,6 +126,8 @@ cmake --build build_pcie -j2
 
 ### 2.2 改成自己的模型和输入
 
+下面的加载命令需要面向 BM1684X 的 .bmodel。手头是 ONNX、训练权重、RKNN 或其他平台的部署文件时，先按[自有模型转换附录](./bm1684x-model-preparation.md)选择起点。
+
 先在 RK3588 的同一个 Bash 终端设置自有模型和设备号。把模型路径换成实际绝对路径，设备号填 bm-smi 的 card 列编号。以下用卡 0 举例。
 
 ```bash
