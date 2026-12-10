@@ -28,7 +28,7 @@
 
 **先确认设备固件版本。** 在原 SoC 和目标 PCIe 主机上分别核对机型与固件版本，按设备厂商为各自固件提供的配套清单准备软件。PCIe 驱动须匹配目标主机正在运行的内核；libsophon、算能 FFmpeg、OpenCV 及编译用的头文件和库按同一套 SDK 配置。版本不确定时，向设备厂商核实。
 
-下表记录两台样机的实测配置。实际部署以本机固件的配套清单为准。以下命令在 RK3588 的 Bash 终端执行，示例使用 g++ 编译，使用 Python 3 比对结果。
+下表记录两台样机的实测配置。实际部署以本机固件的配套清单为准。在 RK3588 上准备编译环境时，可对照算能[环境安装指南第 5 节：ARM PCIe](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/docs/Environment_Install_Guide.md#5-arm-pcie平台的开发和运行环境搭建)中的 libsophon、算能 FFmpeg 和 OpenCV 安装说明。以下命令在 RK3588 的 Bash 终端执行，示例使用 g++ 编译，使用 Python 3 比对结果。
 
 | 项目 | 本次验证环境 |
 | --- | --- |
@@ -117,11 +117,15 @@ ldd build/detect | grep -E 'not found|libbm|opencv|avcodec'
 
 检查 `libbmrt`、`libbmlib`、`libbmcv` 和算能 OpenCV 的解析路径。如果出现 `not found`，先补齐对应库并检查动态库搜索路径。
 
-使用官方 CMake 工程时，进入 `sample/YOLOv8_plus_det/cpp/yolov8_bmcv`，新建 PCIe 构建目录。官方目标名为 `yolov8_bmcv.pcie`，本文配套样例生成 `build/detect`。[官方 CMake 配置](https://github.com/sophgo/sophon-demo/blob/HEAD/sample/YOLOv8_plus_det/cpp/yolov8_bmcv/CMakeLists.txt)
+**官方 YOLOv8 工程。** 程序编译说明位于 sophon-demo 的 `sample/YOLOv8_plus_det/cpp/README.md`。RK3588 接 BM1684X 卡时，按[第 2.1 节：PCIe 平台编译](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/cpp/README.md#21-x86armriscv-pcie平台)在主机本地构建；原 SoC 工程的交叉编译参数可对照[第 2.2 节：SoC 平台编译](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/cpp/README.md#22-soc平台)。
+
+官方示例在新构建目录运行 `cmake ..` 时默认选 PCIe。下面显式传入 `-DTARGET_ARCH=pcie`，并使用独立的 build_pcie 目录。产物位于源码目录下，名称为 yolov8_bmcv.pcie。配套迁移样例由 build.sh 生成 build/detect。[官方 CMake 目标定义](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/cpp/yolov8_bmcv/CMakeLists.txt#L26-L50)
 
 ```bash
+cd "$HOME/sophon-demo/sample/YOLOv8_plus_det/cpp/yolov8_bmcv"
 cmake -S . -B build_pcie -DTARGET_ARCH=pcie
 cmake --build build_pcie -j2
+ls -l ./yolov8_bmcv.pcie
 ```
 
 ### 2.2 沿用原 SoC 的模型和输入
