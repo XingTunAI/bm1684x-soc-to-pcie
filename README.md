@@ -35,11 +35,11 @@ ffmpeg -hide_banner -decoders 2>&1 | grep h264_bm
 
 ### 1.2 准备参考模型
 
-使用有仓库读取权限的 GitHub 账号，在可写目录执行。已交付 bm1684x-port 目录的设备可跳过克隆。仓库包含 100 帧 H.264 样片、类别表、C++ 源码和 SoC 参考结果。**模型文件需单独准备**。已部署 `1684X-EP-demo` 的主机可直接使用下面的默认路径。
+使用有仓库读取权限的 GitHub 账号，在可写目录执行。已交付 1684x-soc-to-pcie 目录的设备可跳过克隆。仓库包含 100 帧 H.264 样片、类别表、C++ 源码和 SoC 参考结果。**模型文件需单独准备**。已部署 `1684X-EP-demo` 的主机可直接使用下面的默认路径。
 
 ```bash
-git clone https://github.com/XingTunAI/1684x-soc-to-pcie.git bm1684x-port
-cd bm1684x-port
+git clone https://github.com/XingTunAI/1684x-soc-to-pcie.git
+cd 1684x-soc-to-pcie
 KIT="$PWD"
 EP=/userdata/1684X-EP-demo
 YOLO="$EP/third_party/sophon-demo/sample/YOLOv8_plus_det"

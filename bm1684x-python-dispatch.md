@@ -19,10 +19,10 @@
 
 ### 编译一次，在当前设备上验证
 
-按迁移指南第 1.2 节克隆仓库后，在 `bm1684x-port` 中运行。使用自己的绝对路径替换 `MODEL`。两台主机分别构建各自的共享库。
+按迁移指南第 1.2 节克隆仓库后，在 `1684x-soc-to-pcie` 中运行。使用自己的绝对路径替换 `MODEL`。两台主机分别构建各自的共享库。
 
 ```bash
-cd bm1684x-port
+cd 1684x-soc-to-pcie
 MODEL=/userdata/1684X-EP-demo/third_party/sophon-demo/sample/YOLOv8_plus_det/models/BM1684X/yolov8s_int8_1b.bmodel
 python3 -S -c 'import ctypes, multiprocessing, concurrent.futures'
 bash build.sh python
