@@ -1,0 +1,27 @@
+算能 YOLOv8 C++ BMCV 检测器及类别表
+https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/cpp/yolov8_bmcv
+类别表来自同提交 tutorial/yolov8_ffmpeg_encode/coco.names。许可见 detector/LICENSE。
+模型由使用者从配套 EP 工程或算能官方下载脚本取得。参考模型 SHA-256 见 evidence/soc/hashes.txt。
+
+sample.mp4 — Cars On Highway - Free Stock Creative Commons Video, Freestocks
+https://www.youtube.com/watch?v=-vLTFQv2_Vo
+Creative Commons Attribution, https://creativecommons.org/licenses/by/3.0/
+本地素材记录为视频流 H.264 1080p25，重新编码至约 8 Mbps，本样例再截取前 100 帧，无音轨。
+
+detector/json.hpp — JSON for Modern C++ 3.11.2, MIT License
+Copyright (c) 2013-2022 Niels Lohmann
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

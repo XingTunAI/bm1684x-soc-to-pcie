@@ -1,0 +1,11 @@
+TRACE bm_dev_request returned=0
+TRACE bm_get_misc_info returned=0
+TRACE dev=0 mode=0
+TRACE bmrt_create returned=0x55b1ea3810
+TRACE bmrt_load_bmodel returned=1
+TRACE bmrt_get_network_info returned=0x55b1eb00a8
+TRACE bmcv_image_vpp_convert_padding returned=0
+TRACE bmcv_image_convert_to returned=0
+TRACE bmrt_launch_tensor returned=1
+TRACE bm_thread_sync returned=0
+TRACE bm_memcpy_d2s_partial returned=0

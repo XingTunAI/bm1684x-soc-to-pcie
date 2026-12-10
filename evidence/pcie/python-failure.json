@@ -1,0 +1,34 @@
+[
+  {
+    "job": 0,
+    "video": "coco.names",
+    "status": "failed",
+    "device": 0,
+    "output": "job000-dev0.jsonl",
+    "error": "Cannot open SOPHON decoder with YUV output"
+  },
+  {
+    "job": 1,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 1,
+    "output": "job001-dev1.jsonl",
+    "pid": 7862,
+    "start": 8824.992815159,
+    "end": 8827.929421933,
+    "frames": 100,
+    "boxes": 1062
+  },
+  {
+    "job": 2,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 1,
+    "output": "job002-dev1.jsonl",
+    "pid": 7862,
+    "start": 8827.932949706,
+    "end": 8830.856843372,
+    "frames": 100,
+    "boxes": 1062
+  }
+]

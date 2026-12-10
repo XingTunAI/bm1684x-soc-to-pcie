@@ -1,0 +1,27 @@
+TRACE bm_dev_request returned=0
+TRACE bm_get_misc_info returned=0
+TRACE dev=0 mode=1
+TRACE bmrt_create returned=0x5566f58c40
+TRACE bmrt_load_bmodel returned=1
+TRACE bmrt_get_network_info returned=0x5566f65040
+1/3, img_file: images/crosswalk_preview.jpg
+Open /dev/jpu successfully, device index = 0, jpu fd = 19, vpp fd = 20
+TRACE bmcv_image_vpp_convert_padding returned=0
+TRACE bmcv_image_convert_to returned=0
+TRACE bmrt_launch_tensor returned=1
+TRACE bm_thread_sync returned=0
+TRACE bm_mem_mmap_device_mem returned=0
+TRACE bm_mem_invalidate_device_mem returned=0
+TRACE bm_mem_unmap_device_mem returned=0
+2/3, img_file: images/highway_preview.jpg
+3/3, img_file: images/pedestrians_preview.jpg
+================
+result saved in results/yolov8s_int8_1b.bmodel_images_bmcv_cpp_result.json
+
+############################
+SUMMARY: yolov8 test
+############################
+[         decode time]  loops:    3 avg: 5.592000 ms
+[   yolov8 preprocess]  loops:    3 avg: 1.967000 ms
+[    yolov8 inference]  loops:    3 avg: 4.145000 ms
+[  yolov8 postprocess]  loops:    3 avg: 3.253000 ms

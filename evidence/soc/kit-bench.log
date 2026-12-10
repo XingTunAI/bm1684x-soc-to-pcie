@@ -1,0 +1,10 @@
+results/bench-wheulvte
+PASS frames=100 boxes=1062
+{"run": 0, "warmup": true, "seconds": 1.4709773110007518, "fps": 67.98201389793489}
+PASS frames=100 boxes=1062
+{"run": 1, "warmup": false, "seconds": 1.4700962119995893, "fps": 68.02275877167415}
+PASS frames=100 boxes=1062
+{"run": 2, "warmup": false, "seconds": 1.4714560930005973, "fps": 67.95989392797968}
+PASS frames=100 boxes=1062
+{"run": 3, "warmup": false, "seconds": 1.467655514999933, "fps": 68.13587996499612}
+Median FPS = 68.02

@@ -1,0 +1,14 @@
+[
+  {
+    "job": 0,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 0,
+    "output": "job000-dev0.jsonl",
+    "pid": 56160,
+    "start": 6231.524488511,
+    "end": 6233.010854517,
+    "frames": 100,
+    "boxes": 1062
+  }
+]

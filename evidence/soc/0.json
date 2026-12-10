@@ -1,0 +1,1 @@
+{"run": 0, "frames": 100, "dets": 1062, "seconds": 2.522821737999948, "fps": 39.63815536141621, "stages": {"preprocess": 2.358, "inference": 3.116, "postprocess": 3.233}, "output_frames": "100"}

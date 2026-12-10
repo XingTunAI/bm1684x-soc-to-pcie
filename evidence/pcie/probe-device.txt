@@ -1,0 +1,12 @@
+build/probe_device 0
+openat(AT_FDCWD, "/dev/bm-sophon0", O_RDWR) = 3
+requested=0 actual=0
+python3 -S probe_device.py 0
+openat(AT_FDCWD, "/dev/bm-sophon0", O_RDWR) = 3
+requested=0 actual=0
+build/probe_device 1
+openat(AT_FDCWD, "/dev/bm-sophon1", O_RDWR) = 3
+requested=1 actual=1
+python3 -S probe_device.py 1
+openat(AT_FDCWD, "/dev/bm-sophon1", O_RDWR) = 3
+requested=1 actual=1

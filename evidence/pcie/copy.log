@@ -1,0 +1,226 @@
+[line:49->InternalBMCpuRegister]total 2 devices need to enable on-chip CPU. It may need serveral minutes                     for loading, please be patient....
+[line:97->InternalBMCpuRegister]0/2 devices finished
+[line:97->InternalBMCpuRegister]1/2 devices finished
+[line:106->InternalBMCpuRegister]device 0 failed to enable on-chip CPU! If not using bmcpu_opencv function, please ignore it.
+[line:106->InternalBMCpuRegister]device 1 failed to enable on-chip CPU! If not using bmcpu_opencv function, please ignore it.
+open usercpu.so, init user_cpu_init 
+so addr : /opt/sophon/libsophon-current/lib/libbmvideo.so.0, name_len: 34
+vpu firmware addr: /opt/sophon/libsophon-current/lib/vpu_firmware/chagall_dec.bin
+VERSION=0, REVISION=364638
+Frame num: 100
+resolution of input stream: 1080, 1920
+OpenCV: FFMPEG: tag 0x34363248/'H264' is not supported with codec id 27 and format 'mp4 / MP4 (MPEG-4 Part 14)'
+OpenCV: FFMPEG: fallback to use tag 0x31637661/'avc1'
+[7f8a635020] src/enc.c:288 (vpu_EncInit)   sophon_idx 0, VPU core index 4
+RESULT_COPY bytes=2822400 rc=0 ms=28.896112
+1, det_nums: 10
+OpenCV: FFMPEG: tag 0x34363248/'H264' is not supported with codec id 27 and format 'mp4 / MP4 (MPEG-4 Part 14)'
+OpenCV: FFMPEG: fallback to use tag 0x31637661/'avc1'
+[7f8a635020] src/enc.c:288 (vpu_EncInit)   sophon_idx 0, VPU core index 4
+RESULT_COPY bytes=2822400 rc=0 ms=39.102423
+2, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=49.583282
+3, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=35.122267
+4, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=38.445786
+5, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.191388
+6, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=37.435518
+7, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.886131
+8, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=27.425918
+9, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.968674
+10, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=37.521852
+11, det_nums: 13
+RESULT_COPY bytes=2822400 rc=0 ms=45.431331
+12, det_nums: 13
+RESULT_COPY bytes=2822400 rc=0 ms=45.416830
+13, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.929902
+14, det_nums: 13
+RESULT_COPY bytes=2822400 rc=0 ms=37.753732
+15, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.921819
+16, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.279182
+17, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=25.922058
+18, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.363163
+19, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.926110
+20, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.468185
+21, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=45.459415
+22, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.614750
+23, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=25.779430
+24, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.360267
+25, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.636835
+26, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.307182
+27, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.729231
+28, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=45.378621
+29, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.551020
+30, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.595521
+31, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.378725
+32, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=37.210055
+33, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.455331
+34, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=45.287036
+35, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=38.321742
+36, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=49.213816
+37, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=25.170127
+38, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=25.472007
+39, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.472539
+40, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.124887
+41, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.283556
+42, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=26.208479
+43, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=37.633855
+44, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=45.465456
+45, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.377830
+46, det_nums: 13
+RESULT_COPY bytes=2822400 rc=0 ms=37.347433
+47, det_nums: 13
+RESULT_COPY bytes=2822400 rc=0 ms=37.276556
+48, det_nums: 14
+RESULT_COPY bytes=2822400 rc=0 ms=33.761034
+49, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=25.447674
+50, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=46.787481
+51, det_nums: 14
+RESULT_COPY bytes=2822400 rc=0 ms=26.060894
+52, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=25.493591
+53, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=35.231519
+54, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=52.551128
+55, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=33.919120
+56, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=45.176492
+57, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=26.196521
+58, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=46.183345
+59, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.173701
+60, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=46.699770
+61, det_nums: 13
+RESULT_COPY bytes=2822400 rc=0 ms=37.408976
+62, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=45.376579
+63, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=37.590979
+64, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.297849
+65, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=45.424997
+66, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.322933
+67, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.572020
+68, det_nums: 8
+RESULT_COPY bytes=2822400 rc=0 ms=45.487998
+69, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=45.359371
+70, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=37.763774
+71, det_nums: 8
+RESULT_COPY bytes=2822400 rc=0 ms=46.800480
+72, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=46.476391
+73, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=45.848005
+74, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.555958
+75, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=46.476017
+76, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=25.251420
+77, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.279765
+78, det_nums: 12
+RESULT_COPY bytes=2822400 rc=0 ms=37.128095
+79, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=37.192763
+80, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=45.748461
+81, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=38.367701
+82, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=37.582520
+83, det_nums: 11
+RESULT_COPY bytes=2822400 rc=0 ms=34.310835
+84, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=45.294036
+85, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=37.626355
+86, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=45.408372
+87, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=26.309398
+88, det_nums: 8
+RESULT_COPY bytes=2822400 rc=0 ms=45.333704
+89, det_nums: 7
+RESULT_COPY bytes=2822400 rc=0 ms=25.545801
+90, det_nums: 7
+RESULT_COPY bytes=2822400 rc=0 ms=45.218202
+91, det_nums: 7
+RESULT_COPY bytes=2822400 rc=0 ms=37.250014
+92, det_nums: 9
+RESULT_COPY bytes=2822400 rc=0 ms=46.269679
+93, det_nums: 10
+RESULT_COPY bytes=2822400 rc=0 ms=48.088129
+94, det_nums: 8
+RESULT_COPY bytes=2822400 rc=0 ms=46.681603
+95, det_nums: 8
+RESULT_COPY bytes=2822400 rc=0 ms=25.097209
+96, det_nums: 7
+RESULT_COPY bytes=2822400 rc=0 ms=37.187180
+97, det_nums: 8
+RESULT_COPY bytes=2822400 rc=0 ms=37.193138
+98, det_nums: 7
+RESULT_COPY bytes=2822400 rc=0 ms=25.381464
+99, det_nums: 7
+RESULT_COPY bytes=2822400 rc=0 ms=49.124856
+100, det_nums: 6
+maybe grab ends normally, retry count = 513
+
+############################
+SUMMARY: yolov8 test
+############################
+[   yolov8 preprocess]  loops:  100 avg: 1.883000 ms
+[    yolov8 inference]  loops:  100 avg: 2.973000 ms
+[  yolov8 postprocess]  loops:  100 avg: 41.699000 ms
+[line:115->~InternalBMCpuRegister]deconstructor function is called

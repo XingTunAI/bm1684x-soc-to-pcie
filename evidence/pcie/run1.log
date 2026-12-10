@@ -1,0 +1,126 @@
+[line:49->InternalBMCpuRegister]total 2 devices need to enable on-chip CPU. It may need serveral minutes                     for loading, please be patient....
+[line:97->InternalBMCpuRegister]0/2 devices finished
+[line:97->InternalBMCpuRegister]1/2 devices finished
+[line:106->InternalBMCpuRegister]device 0 failed to enable on-chip CPU! If not using bmcpu_opencv function, please ignore it.
+[line:106->InternalBMCpuRegister]device 1 failed to enable on-chip CPU! If not using bmcpu_opencv function, please ignore it.
+open usercpu.so, init user_cpu_init 
+so addr : /opt/sophon/libsophon-current/lib/libbmvideo.so.0, name_len: 34
+vpu firmware addr: /opt/sophon/libsophon-current/lib/vpu_firmware/chagall_dec.bin
+VERSION=0, REVISION=364638
+Frame num: 100
+resolution of input stream: 1080, 1920
+OpenCV: FFMPEG: tag 0x34363248/'H264' is not supported with codec id 27 and format 'mp4 / MP4 (MPEG-4 Part 14)'
+OpenCV: FFMPEG: fallback to use tag 0x31637661/'avc1'
+[7fa0375020] src/enc.c:288 (vpu_EncInit)   sophon_idx 0, VPU core index 4
+1, det_nums: 10
+OpenCV: FFMPEG: tag 0x34363248/'H264' is not supported with codec id 27 and format 'mp4 / MP4 (MPEG-4 Part 14)'
+OpenCV: FFMPEG: fallback to use tag 0x31637661/'avc1'
+[7fa0375020] src/enc.c:288 (vpu_EncInit)   sophon_idx 0, VPU core index 4
+2, det_nums: 10
+3, det_nums: 11
+4, det_nums: 11
+5, det_nums: 10
+6, det_nums: 11
+7, det_nums: 11
+8, det_nums: 11
+9, det_nums: 11
+10, det_nums: 11
+11, det_nums: 13
+12, det_nums: 13
+13, det_nums: 12
+14, det_nums: 13
+15, det_nums: 12
+16, det_nums: 12
+17, det_nums: 11
+18, det_nums: 11
+19, det_nums: 12
+20, det_nums: 12
+21, det_nums: 12
+22, det_nums: 11
+23, det_nums: 11
+24, det_nums: 12
+25, det_nums: 11
+26, det_nums: 12
+27, det_nums: 12
+28, det_nums: 12
+29, det_nums: 12
+30, det_nums: 10
+31, det_nums: 12
+32, det_nums: 11
+33, det_nums: 11
+34, det_nums: 10
+35, det_nums: 12
+36, det_nums: 10
+37, det_nums: 10
+38, det_nums: 9
+39, det_nums: 11
+40, det_nums: 10
+41, det_nums: 12
+42, det_nums: 12
+43, det_nums: 11
+44, det_nums: 12
+45, det_nums: 11
+46, det_nums: 13
+47, det_nums: 13
+48, det_nums: 14
+49, det_nums: 11
+50, det_nums: 11
+51, det_nums: 14
+52, det_nums: 12
+53, det_nums: 12
+54, det_nums: 12
+55, det_nums: 11
+56, det_nums: 12
+57, det_nums: 12
+58, det_nums: 10
+59, det_nums: 11
+60, det_nums: 12
+61, det_nums: 13
+62, det_nums: 12
+63, det_nums: 11
+64, det_nums: 12
+65, det_nums: 10
+66, det_nums: 10
+67, det_nums: 10
+68, det_nums: 8
+69, det_nums: 9
+70, det_nums: 9
+71, det_nums: 8
+72, det_nums: 9
+73, det_nums: 10
+74, det_nums: 11
+75, det_nums: 11
+76, det_nums: 11
+77, det_nums: 10
+78, det_nums: 12
+79, det_nums: 11
+80, det_nums: 11
+81, det_nums: 11
+82, det_nums: 10
+83, det_nums: 11
+84, det_nums: 9
+85, det_nums: 9
+86, det_nums: 9
+87, det_nums: 9
+88, det_nums: 8
+89, det_nums: 7
+90, det_nums: 7
+91, det_nums: 7
+92, det_nums: 9
+93, det_nums: 10
+94, det_nums: 8
+95, det_nums: 8
+96, det_nums: 7
+97, det_nums: 8
+98, det_nums: 7
+99, det_nums: 7
+100, det_nums: 6
+maybe grab ends normally, retry count = 513
+
+############################
+SUMMARY: yolov8 test
+############################
+[   yolov8 preprocess]  loops:  100 avg: 1.892000 ms
+[    yolov8 inference]  loops:  100 avg: 2.975000 ms
+[  yolov8 postprocess]  loops:  100 avg: 41.248000 ms
+[line:115->~InternalBMCpuRegister]deconstructor function is called

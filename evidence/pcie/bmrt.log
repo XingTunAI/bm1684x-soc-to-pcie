@@ -1,0 +1,34 @@
+[BMRT][deal_with_options:1634] INFO:Loop num: 1
+[BMRT][bmrt_test:833] INFO:device_index=0, chip_id=5766
+[BMRT][bmcpu_setup:549] INFO:cpu_lib 'libcpuop.so' is loaded.
+[BMRT][bmcpu_setup:572] INFO:Not able to open libcustomcpuop.so
+open usercpu.so, init user_cpu_init 
+[BMRT][BMProfileDeviceBase:190] INFO:gdma=0, tiu=0, mcu=0
+[BMRT][load_bmodel:1967] INFO:Loading bmodel from [third_party/sophon-demo/sample/YOLOv8_plus_det/models/BM1684X/yolov8s_int8_1b.bmodel]. Thanks for your patience...
+[BMRT][load_bmodel:1730] INFO:Bmodel loaded, version 2.2+v1.14-20241231
+[BMRT][load_bmodel:1731] INFO:BM Runtime: libbmrt_version:1.0.0, branch:sophon-23.09-lts,commit:0c615a79 ,compiled on 20250825-11:40:47.
+[BMRT][load_bmodel:1732] INFO:BM Sophon driver version: release version:0.5.1   release date: 20240624-155953
+
+[BMRT][load_bmodel:1734] INFO:pre net num: 0, load net num: 1
+[BMRT][load_tpu_module:1830] INFO:loading firmare in bmodel
+[BMRT][preload_funcs:2149] INFO: core_id=0, multi_fullnet_func_id=22
+[BMRT][preload_funcs:2152] INFO: core_id=0, dynamic_fullnet_func_id=23
+[BMRT][show_net_info:2535] INFO: ########################
+[BMRT][show_net_info:2540] INFO: NetName: yolov8s, Index=0, CoreNum=1
+[BMRT][show_net_info:2543] INFO: ---- stage 0 ----
+[BMRT][show_net_info:2553] INFO:   Input 0) 'images' shape=[ 1 3 640 640 ] dtype=FLOAT32 scale=1 zero_point=0 device_id=0
+[BMRT][show_net_info:2564] INFO:   Output 0) 'output0_Transpose_f32' shape=[ 1 8400 84 ] dtype=FLOAT32 scale=1 zero_point=0 device_id=0
+[BMRT][show_net_info:2567] INFO: ########################
+[BMRT][bmrt_test:889] INFO:==> running network #0, name: yolov8s, loop: 0
+[BMRT][bmrt_test:944] INFO:reading input #0, bytesize=4915200
+[BMRT][print_array:756] INFO:  --> input_data: < 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ... > len=1228800
+[BMRT][bmrt_test:1089] INFO:reading output #0, bytesize=2822400
+[BMRT][print_array:756] INFO:  --> output ref_data: < 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ... > len=705600
+[BMRT][bmrt_test:1139] INFO:net[yolov8s] stage[0], launch total time is 2991 us (npu 2678 us, cpu 313 us), (launch func time 210 us, sync 2783 us)
+[BMRT][bmrt_test:1146] INFO:+++ The network[yolov8s] stage[0] output_data +++
+[BMRT][print_array:756] INFO:output data #0 shape: [1 8400 84 ] < 5.63281 4.10938 11.6094 7.8125 0 0 0 0 0 0 0 0 0 0 0 0 ... > len=705600
+[BMRT][bmrt_test:1208] INFO:load input time(s): 0.019832
+[BMRT][bmrt_test:1209] INFO:pre alloc  time(s): 0.000036
+[BMRT][bmrt_test:1210] INFO:calculate  time(s): 0.002993
+[BMRT][bmrt_test:1211] INFO:get output time(s): 0.045872
+[BMRT][bmrt_test:1212] INFO:compare    time(s): 0.001026

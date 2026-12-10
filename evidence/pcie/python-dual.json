@@ -1,0 +1,50 @@
+[
+  {
+    "job": 0,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 0,
+    "output": "job000-dev0.jsonl",
+    "pid": 7707,
+    "start": 8742.229559487,
+    "end": 8746.201184892,
+    "frames": 100,
+    "boxes": 1062
+  },
+  {
+    "job": 1,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 1,
+    "output": "job001-dev1.jsonl",
+    "pid": 7710,
+    "start": 8742.222997742,
+    "end": 8744.913502849,
+    "frames": 100,
+    "boxes": 1062
+  },
+  {
+    "job": 2,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 1,
+    "output": "job002-dev1.jsonl",
+    "pid": 7710,
+    "start": 8744.917478922,
+    "end": 8747.682260929,
+    "frames": 100,
+    "boxes": 1062
+  },
+  {
+    "job": 3,
+    "video": "sample.mp4",
+    "status": "completed",
+    "device": 0,
+    "output": "job003-dev0.jsonl",
+    "pid": 7707,
+    "start": 8746.204374617,
+    "end": 8750.087820452,
+    "frames": 100,
+    "boxes": 1062
+  }
+]

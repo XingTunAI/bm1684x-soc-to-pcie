@@ -1,0 +1,10 @@
+results/bench-9eontdme
+PASS frames=100 boxes=1062
+{"run": 0, "warmup": true, "seconds": 4.239554428999327, "fps": 23.587384399639202}
+PASS frames=100 boxes=1062
+{"run": 1, "warmup": false, "seconds": 4.187951902999885, "fps": 23.87802016741613}
+PASS frames=100 boxes=1062
+{"run": 2, "warmup": false, "seconds": 4.135995785999512, "fps": 24.1779743438094}
+PASS frames=100 boxes=1062
+{"run": 3, "warmup": false, "seconds": 4.136638213999504, "fps": 24.174219457136214}
+Median FPS = 24.17

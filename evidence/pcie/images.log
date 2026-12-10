@@ -1,0 +1,32 @@
+[line:49->InternalBMCpuRegister]total 2 devices need to enable on-chip CPU. It may need serveral minutes                     for loading, please be patient....
+[line:97->InternalBMCpuRegister]0/2 devices finished
+[line:97->InternalBMCpuRegister]1/2 devices finished
+[line:106->InternalBMCpuRegister]device 0 failed to enable on-chip CPU! If not using bmcpu_opencv function, please ignore it.
+[line:106->InternalBMCpuRegister]device 1 failed to enable on-chip CPU! If not using bmcpu_opencv function, please ignore it.
+TRACE bm_dev_request returned=0
+TRACE bm_get_misc_info returned=0
+TRACE dev=0 mode=0
+open usercpu.so, init user_cpu_init 
+TRACE bmrt_create returned=0x55be20d450
+TRACE bmrt_load_bmodel returned=1
+TRACE bmrt_get_network_info returned=0x55be21a438
+1/3, img_file: images/crosswalk_preview.jpg
+Open /dev/bm-sophon0 successfully, device index = 0, jpu fd = 5, vpp fd = 5
+TRACE bmcv_image_vpp_convert_padding returned=0
+TRACE bmcv_image_convert_to returned=0
+TRACE bmrt_launch_tensor returned=1
+TRACE bm_thread_sync returned=0
+TRACE bm_memcpy_d2s_partial returned=0
+2/3, img_file: images/highway_preview.jpg
+3/3, img_file: images/pedestrians_preview.jpg
+================
+result saved in results/yolov8s_int8_1b.bmodel_images_bmcv_cpp_result.json
+
+############################
+SUMMARY: yolov8 test
+############################
+[         decode time]  loops:    3 avg: 93.805000 ms
+[   yolov8 preprocess]  loops:    3 avg: 1.999000 ms
+[    yolov8 inference]  loops:    3 avg: 4.307000 ms
+[  yolov8 postprocess]  loops:    3 avg: 38.908000 ms
+[line:115->~InternalBMCpuRegister]deconstructor function is called
