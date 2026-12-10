@@ -4,14 +4,32 @@
 
 适用平台：RK3588 主机与 BM1684X PCIe 算力卡。示例采用 YOLOv8s，开发语言为 C++ 和 Python。
 
+迁移前，先在原 SoC 上保存测试输入和算法输出，供目标卡复测。首次使用设备时，可先阅读 [BM1684X PCIe EP 使用指南](https://github.com/XingTunAI/bm1684x-ep-demos/blob/master/docs/bm1684x-pcie-ep-guide.md)。
+
 ## 目录
 
-首次拿机看整机能力和画面，请先读《BM1684X PCIe EP 使用指南》，运行 [bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos)。进入迁移阶段，先读第 01 章开头的「迁移前：在原 SoC 上留一组对照数据」。目标机环境已就绪时，从该章第 2 节接入自己的工程；需要转换模型时，先查附录。
-
-- [01　SoC 到 PCIe 的 C++ 迁移](./README.md)　第 2.3～2.5 节按解码、推理、编码迁移自己的工程，第 5.1 节验证单卡与多卡负载。
-- [02　设备节点与 Device ID](./bm1684x-device-id.md)　按 PCIe 地址选卡，核对程序实际打开的设备。
-- [03　Python 调用与多卡调度](./bm1684x-python-dispatch.md)　读取检测结果，按视频流或任务分配设备。
+- [01　SoC 到 PCIe 的 C++ 迁移](./README.md)
+  - [1　用参考模型验证 PCIe 运行环境](./README.md#1-用参考模型验证-pcie-运行环境)
+  - [2　接入自己的 SoC 工程](./README.md#2-将自己的-soc-工程迁到-rk3588)
+    - [2.3　解码迁移](./README.md#23-解码迁移先在目标卡解出同一段视频)
+    - [2.4　推理迁移](./README.md#24-推理迁移用同一份输入张量验证自己的模型)
+    - [2.5　编码迁移](./README.md#25-编码迁移验证交付给下游的视频)
+  - [3　C++ 底层调用](./README.md#3-c-底层调用怎么接)
+  - [4　验证迁移结果](./README.md#4-验证自己的迁移结果)
+  - [5　实测结果与性能复现](./README.md#5-实测结果与性能复现)
+    - [5.1　单卡与多卡压力测试](./README.md#51-单卡与多卡压力测试)
+- [02　设备节点与 Device ID](./bm1684x-device-id.md)
+  - [1　确定卡号](./bm1684x-device-id.md#1-先确定卡号)
+  - [2　为各入口指定卡号](./bm1684x-device-id.md#2-同样是选-1-号卡各入口的参数怎么写)
+  - [3　从命令行到 C++ 的完整路径](./bm1684x-device-id.md#3-从命令行到-c-的完整路径)
+  - [4　验证任务运行在哪张卡](./bm1684x-device-id.md#4-验证任务确实运行在指定卡上)
+- [03　Python 调用与多卡调度](./bm1684x-python-dispatch.md)
+  - [1　准备 Python 环境](./bm1684x-python-dispatch.md#1-python-环境需要装什么)
+  - [2　将逐帧结果接入 Python 业务](./bm1684x-python-dispatch.md#2-将逐帧结果接入-python-业务)
+  - [3　两张卡之间怎样调度](./bm1684x-python-dispatch.md#3-两张卡之间怎样调度)
 - [附录　自有模型的转换、量化与板端验证](./bm1684x-model-preparation.md)
+- [样例源码阅读顺序](#样例源码阅读顺序)
+- [迁移验收](#迁移验收)
 
 ## 样例源码阅读顺序
 
