@@ -43,33 +43,31 @@ ffmpeg -hide_banner -decoders 2>&1 | grep h264_bm
 
 预期能看到 `/dev/bm-sophon0`、各工具路径及 `h264_bm`。构建脚本从 `/opt/sophon` 下的 `libsophon-current`、`sophon-opencv-latest` 和 `sophon-ffmpeg-latest` 查找开发文件。自定义安装位置时，修改 `build.sh` 开头的路径变量。
 
-### 1.2 准备参考模型
+### 1.2 获取迁移样例和官方 YOLOv8s 模型
 
-使用有仓库读取权限的 GitHub 账号，在可写目录执行。已交付 1684x-soc-to-pcie 目录的设备可跳过克隆。仓库包含 100 帧 H.264 样片、类别表、C++ 源码和 SoC 参考结果。**模型文件需单独准备**。已部署 `1684X-EP-demo` 的主机可直接使用下面的默认路径。
+**迁移样例**提供 C++ 源码、100 帧 H.264 样片、类别表和 SoC 参考结果。在可写目录克隆迁移仓库；设备已有目录时直接进入。后续命令在同一个 Bash 终端执行。
 
 ```bash
 git clone https://github.com/XingTunAI/1684x-soc-to-pcie.git
 cd 1684x-soc-to-pcie
 KIT="$PWD"
-EP=/userdata/1684X-EP-demo
-YOLO="$EP/third_party/sophon-demo/sample/YOLOv8_plus_det"
-MODEL="$YOLO/models/BM1684X/yolov8s_int8_1b.bmodel"
-DEV=0
 ```
 
-`DEV` 是本终端定义的 Bash 变量。实际选卡发生在命令读取参数时，例如 `bmrt_test --devid "$DEV"` 和 `bash run.sh "$MODEL" "$DEV"`。若需要在 1 号卡上复测，请在运行这些命令前执行 `DEV=1`。本机 `/dev/bm-sophon1` 对应设备号 1。
-
-若缺少参考模型，可从 [sophgo/sophon-demo](https://github.com/sophgo/sophon-demo) 克隆实测版本并下载模型。首次下载时在同一个 Bash 终端执行。
+**参考模型**由算能 [sophon-demo 的 YOLOv8_plus_det 样例](https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det)提供。迁移测试使用 BM1684X 版 YOLOv8s INT8、batch 1，文件名为 `yolov8s_int8_1b.bmodel`。首次获取时，把官方仓库克隆到主目录，切到实测提交，运行样例自带的下载脚本。脚本通过 pip3 安装 dfss，并下载测试数据和 BM1684X 模型包。
 
 ```bash
 git clone https://github.com/sophgo/sophon-demo.git "$HOME/sophon-demo"
 git -C "$HOME/sophon-demo" checkout 1d321406d134ef6cc6a645ed9786454cce9a86f5
 YOLO="$HOME/sophon-demo/sample/YOLOv8_plus_det"
 (cd "$YOLO" && bash scripts/download.sh --BM1684X)
-MODEL="$YOLO/models/BM1684X/yolov8s_int8_1b.bmodel"
 ```
 
+下载后，模型在官方样例的 `models/BM1684X/` 下。下面选取所需文件，核对 SHA-256，再验证它能在指定卡上运行。已有同一模型时可直接从这里开始，把 MODEL 设为实际绝对路径。DEV 填 bm-smi 的 card 列编号，下例选卡 0。
+
 ```bash
+YOLO="$HOME/sophon-demo/sample/YOLOv8_plus_det"
+MODEL="$YOLO/models/BM1684X/yolov8s_int8_1b.bmodel"
+DEV=0
 sha256sum "$MODEL"
 bmrt_test --bmodel "$MODEL" --devid "$DEV"
 ```
@@ -314,7 +312,7 @@ if (rc != BM_SUCCESS) throw std::runtime_error("D2H failed");
 
 ### 接入 1684X-EP-demo 的单路视频入口
 
-完成基础验证后，可使用 [XingTunAI/1684X-EP-demo](https://github.com/XingTunAI/1684X-EP-demo) 的统一入口。设备已部署 EP 时沿用现有目录；首次获取时可克隆到当前用户的主目录，按仓库 README 准备依赖和资源。
+完成基础验证后，可使用 [XingTunAI/1684X-EP-demo](https://github.com/XingTunAI/1684X-EP-demo) 的统一入口。设备已部署 EP 时将 EP 设为该工程的绝对路径（例如 `EP=/userdata/1684X-EP-demo`）；首次获取时可克隆到当前用户的主目录，按仓库 README 准备依赖和资源。
 
 ```bash
 git clone https://github.com/XingTunAI/1684X-EP-demo.git "$HOME/1684X-EP-demo"
@@ -322,7 +320,7 @@ EP="$HOME/1684X-EP-demo"
 git -C "$EP" checkout c55cce64107107703a7ae3d01531a295c86ce650
 ```
 
-下列命令沿用第 1 节的变量。构建脚本需要 CMake 3.13+ 和 `third_party/sophon-demo`。该入口要求本地 H.264、1920×1080、25 FPS，配套样片满足要求。
+下列命令沿用第 1.2 节的 KIT、MODEL 和 DEV，直接传入已经取得的模型。构建脚本需要 CMake 3.13+ 和 `third_party/sophon-demo`。该入口要求本地 H.264、1920×1080、25 FPS，配套样片满足要求。
 
 ```bash
 cd "$EP"

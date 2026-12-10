@@ -19,11 +19,12 @@
 
 ### 编译一次，在当前设备上验证
 
-按迁移指南第 1.2 节克隆仓库后，在 `1684x-soc-to-pcie` 中运行。使用自己的绝对路径替换 `MODEL`。两台主机分别构建各自的共享库。
+按迁移指南第 1.2 节克隆仓库后，在 `1684x-soc-to-pcie` 中运行。参考模型按迁移指南第 1.2 节从算能 [sophon-demo](https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det) 下载。模型已放在其他目录时修改 MODEL。两台主机分别构建各自的共享库。
 
 ```bash
 cd 1684x-soc-to-pcie
-MODEL=/userdata/1684X-EP-demo/third_party/sophon-demo/sample/YOLOv8_plus_det/models/BM1684X/yolov8s_int8_1b.bmodel
+YOLO="$HOME/sophon-demo/sample/YOLOv8_plus_det"
+MODEL="$YOLO/models/BM1684X/yolov8s_int8_1b.bmodel"
 python3 -S -c 'import ctypes, multiprocessing, concurrent.futures'
 bash build.sh python
 ldd build/libport.so | grep -E 'not found|libbm|opencv'

@@ -1,7 +1,7 @@
 算能 YOLOv8 C++ BMCV 检测器及类别表
 https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/cpp/yolov8_bmcv
 类别表来自同提交 tutorial/yolov8_ffmpeg_encode/coco.names。许可见 detector/LICENSE。
-模型由使用者从配套 EP 工程或算能官方下载脚本取得。参考模型 SHA-256 见 evidence/soc/hashes.txt。
+参考模型由算能 sophgo/sophon-demo 中的 sample/YOLOv8_plus_det/scripts/download.sh 提供，下载参数为 --BM1684X。参考模型 SHA-256 见 evidence/soc/hashes.txt。
 
 sample.mp4 — Cars On Highway - Free Stock Creative Commons Video, Freestocks
 https://www.youtube.com/watch?v=-vLTFQv2_Vo
