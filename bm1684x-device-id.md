@@ -147,7 +147,7 @@ finally:
 
 ### 3.3 加载模型并运行检测
 
-在迁移仓库根目录执行。参考模型按迁移指南第 1.2 节从算能 [sophon-demo](https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det) 下载。模型位于其他路径时修改 MODEL。运行前确认设备空闲，并使用实际枚举到的卡号。
+在迁移仓库根目录执行。参考模型按迁移指南第 1.2 节从算能 [sophon-demo](https://github.com/sophgo/sophon-demo/tree/HEAD/sample/YOLOv8_plus_det) 下载。模型位于其他路径时修改 MODEL。运行前确认设备空闲，并使用实际枚举到的卡号。
 
 ```bash
 DEV=1

@@ -19,7 +19,7 @@
 
 ### 编译一次，在当前设备上验证
 
-按迁移指南第 1.2 节克隆仓库后，在 `bm1684x-soc-to-pcie` 中运行。参考模型按迁移指南第 1.2 节从算能 [sophon-demo](https://github.com/sophgo/sophon-demo/tree/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det) 下载。模型已放在其他目录时修改 MODEL。两台主机分别构建各自的共享库。
+按迁移指南第 1.2 节克隆仓库后，在 `bm1684x-soc-to-pcie` 中运行。参考模型按迁移指南第 1.2 节从算能 [sophon-demo](https://github.com/sophgo/sophon-demo/tree/HEAD/sample/YOLOv8_plus_det) 下载。模型已放在其他目录时修改 MODEL。两台主机分别构建各自的共享库。
 
 ```bash
 cd bm1684x-soc-to-pcie
