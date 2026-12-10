@@ -2,7 +2,7 @@
 
 本指南适用于 RK3588 Linux ARM64 主机和 BM1684X PCIe 算力卡。本次验证使用 BTB（板对板）算力卡，通过 PCIe 与 RK3588 主机通信。装卡数量以本机配置为准，程序按主机实际枚举的设备 ID 选卡。本文以算能 YOLOv8s C++ BMCV 为例，带你在 RK3588 上编译应用、使用原有模型完成推理，再与 SoC 的逐帧结果比对。
 
-[迁移手册目录](algorithm-migration.md) · [下载完整 PDF](bm1684x-soc-to-pcie.pdf) · [自有模型的转换与量化](bm1684x-model-preparation.md)
+[迁移手册目录](algorithm-migration.md) · [下载完整 PDF](bm1684x-soc-to-pcie.pdf)
 
 ## 迁移前：在原 SoC 上留一组对照数据
 
@@ -124,9 +124,9 @@ cmake -S . -B build_pcie -DTARGET_ARCH=pcie
 cmake --build build_pcie -j2
 ```
 
-### 2.2 改成自己的模型和输入
+### 2.2 沿用原 SoC 的模型和输入
 
-下面的加载命令需要面向 BM1684X 的 .bmodel。手头是 ONNX、训练权重、RKNN 或其他平台的部署文件时，先按[自有模型转换附录](./bm1684x-model-preparation.md)选择起点。
+将原 SoC 上已验证的 BM1684X .bmodel、类别表和同一段测试输入复制到主机。先在指定卡上运行原模型，再把卡号接入业务调度。
 
 先在 RK3588 的同一个 Bash 终端设置自有模型和设备号。把模型路径换成实际绝对路径，设备号填 bm-smi 的 card 列编号。以下用卡 0 举例。
 
@@ -136,9 +136,9 @@ DEV=0
 bmrt_test --bmodel "$MY_MODEL" --devid "$DEV"
 ```
 
-确认模型能在这张卡上执行，再核对各输入输出张量。下面是参考 YOLOv8s 的约定。
+确认模型能在这张卡上执行，再按原工程的输入输出约定核对结果。下表以参考 YOLOv8s 为例。
 
-| 检查项 | 参考 YOLOv8s | 替换模型时要核对 |
+| 检查项 | 参考 YOLOv8s | 迁移时沿用的设置 |
 | --- | --- | --- |
 | 输入 | FP32，NCHW，`[1,3,640,640]`，scale 为 1 | batch、布局、尺寸、dtype、scale |
 | 预处理 | RGB 平面，等比缩放、居中补 114，乘 `input_scale / 255` | RGB/BGR、插值、补边取整、归一化 |

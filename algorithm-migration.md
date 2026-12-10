@@ -4,7 +4,7 @@
 
 适用平台：RK3588 主机与 BM1684X PCIe 算力卡。示例采用 YOLOv8s，开发语言为 C++ 和 Python。
 
-迁移前，先在原 SoC 上保存测试输入和算法输出，供目标卡复测。首次使用设备时，可先阅读 [BM1684X PCIe EP 使用指南](https://github.com/XingTunAI/bm1684x-ep-demos/blob/master/docs/bm1684x-pcie-ep-guide.md)。
+本指南默认原 SoC 已在使用面向 BM1684X 的算能模型（.bmodel）。沿用同一模型和算法参数，先用一张 PCIe 卡复核结果，再由主机把视频流或离线任务分配到各张卡。首次使用设备时，可先阅读 [BM1684X PCIe EP 使用指南](https://github.com/XingTunAI/bm1684x-ep-demos/blob/master/docs/bm1684x-pcie-ep-guide.md)。
 
 ## 目录
 
@@ -27,7 +27,6 @@
   - [1　准备 Python 环境](./bm1684x-python-dispatch.md#1-python-环境需要装什么)
   - [2　将逐帧结果接入 Python 业务](./bm1684x-python-dispatch.md#2-将逐帧结果接入-python-业务)
   - [3　两张卡之间怎样调度](./bm1684x-python-dispatch.md#3-两张卡之间怎样调度)
-- [附录　自有模型的转换、量化与板端验证](./bm1684x-model-preparation.md)
 - [样例源码阅读顺序](#样例源码阅读顺序)
 - [迁移验收](#迁移验收)
 
