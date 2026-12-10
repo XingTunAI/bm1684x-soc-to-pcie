@@ -1,6 +1,6 @@
 # BM1684X 如何指定 Device ID 并确认实际使用的卡
 
-**指定 1 号卡时，先确认 RK3588 上存在 `/dev/bm-sophon1`，再把整数 `1` 传给所用接口。** 本文以 RK3588 加两张 BM1684X 卡为例，样例包目录为 `1684x-soc-to-pcie`。
+**指定 1 号卡时，先确认 RK3588 上存在 `/dev/bm-sophon1`，再把整数 `1` 传给所用接口。** 本文以 RK3588 加两张 BM1684X 卡为例，样例包目录为 `bm1684x-soc-to-pcie`。
 
 [C++ 迁移与模型准备](./README.md) · [Python 调用与多卡调度](./bm1684x-python-dispatch.md)
 
@@ -97,7 +97,7 @@ python3 -S dispatch.py --model "$MODEL" --devices "$DEV" sample.mp4
 
 ### 3.1 先单独验证设备访问
 
-按迁移指南第 1.2 节克隆[迁移样例仓库](https://github.com/XingTunAI/1684x-soc-to-pcie) 后进入 `1684x-soc-to-pcie`。以下两个程序只依赖 BMLib，均不加载模型。C++ 需要开发头文件和编译器，Python 使用标准库 `ctypes`，无需安装 SAIL 或编译 `libport.so`。
+按迁移指南第 1.2 节克隆[迁移样例仓库](https://github.com/XingTunAI/bm1684x-soc-to-pcie) 后进入 `bm1684x-soc-to-pcie`。以下两个程序只依赖 BMLib，均不加载模型。C++ 需要开发头文件和编译器，Python 使用标准库 `ctypes`，无需安装 SAIL 或编译 `libport.so`。
 
 ```bash
 L=/opt/sophon/libsophon-current
@@ -139,7 +139,7 @@ finally:
 
 | 工程入口 | 查找这些文件与调用 | 需要传入的值 |
 | --- | --- | --- |
-| [1684X-EP-demo](https://github.com/XingTunAI/1684X-EP-demo) | `demos/yolov8/runner.py` 生成 `--device=1`，`main.cpp` 用 `args.get<int>("device")` 读取 | 同一个 `device` 传给 `YoloV8_det net`、`VideoCapture cap`、重连的 `cap.open` 和启用编码时的 `writer.open` |
+| [bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos) | `demos/yolov8/runner.py` 生成 `--device=1`，`main.cpp` 用 `args.get<int>("device")` 读取 | 同一个 `device` 传给 `YoloV8_det net`、`VideoCapture cap`、重连的 `cap.open` 和启用编码时的 `writer.open` |
 | 样例包 C++ | `port.cpp` 从 `argv[4]` 读取设备号 | 把 `device` 传给检测器和解码器 |
 | 样例包 Python | `port_api.py` 的 `detect()` 调用 `lib.port_open(..., device)`，`bridge.cpp` 创建 `Session` | `Session` 将同一编号传给检测器和解码器，生成器结束时由 `port_close` 销毁会话 |
 

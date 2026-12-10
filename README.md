@@ -2,6 +2,8 @@
 
 本指南适用于 RK3588 Linux ARM64 主机和 BM1684X PCIe 算力卡。本次验证使用 BTB（板对板）算力卡，通过 PCIe 与 RK3588 主机通信。装卡数量以本机配置为准，程序按主机实际枚举的设备 ID 选卡。本文以算能 YOLOv8s C++ BMCV 为例，带你在 RK3588 上编译应用、使用原有模型完成推理，再与 SoC 的逐帧结果比对。
 
+[迁移手册目录](algorithm-migration.md) · [下载完整 PDF](bm1684x-soc-to-pcie.pdf) · [自有模型的转换与量化](bm1684x-model-preparation.md)
+
 ## 迁移前：在原 SoC 上留一组对照数据
 
 选一段能稳定复现业务结果的本地输入，在原 SoC 上用当前发布的算法跑一次。以视频检测为例，把下面三组资料放在一起，后面在 RK3588 上复用。
@@ -12,9 +14,9 @@
 | 运行条件 | 保存启动命令、模型输入尺寸、颜色顺序、缩放补边方式、归一化参数，以及检测和 NMS 阈值。 |
 | 原始结果 | 保存每个已处理帧的源帧号、类别、置信度和原图坐标。若原程序会跳帧，两端按同一源帧比对。分类或分割算法保存对应的分类输出或掩码。 |
 
-第一次迁移先选一张 PCIe 卡，用同一模型、输入和参数对照结果。想先验证目标机的编译和推理环境，可按第 1 节运行配套 YOLOv8s 样例。已有工程且环境已就绪，可直接从第 2 节开始。整机能力展示见 [1684X-EP-demo](https://github.com/XingTunAI/1684X-EP-demo)。
+第一次迁移先选一张 PCIe 卡，用同一模型、输入和参数对照结果。想先验证目标机的编译和推理环境，可按第 1 节运行配套 YOLOv8s 样例。已有工程且环境已就绪，可直接从第 2 节开始。整机能力展示见 [bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos)。
 
-**配套资料**　[迁移样例源码、样片与实测记录](https://github.com/XingTunAI/1684x-soc-to-pcie) · [获取参考模型的官方下载脚本](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/scripts/download.sh)
+**配套资料**　[迁移样例源码、样片与实测记录](https://github.com/XingTunAI/bm1684x-soc-to-pcie) · [获取参考模型的官方下载脚本](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/scripts/download.sh)
 
 **Python 项目**　完成第 1 节环境准备后，阅读 [Python 调用 C++ 与双卡调度](./bm1684x-python-dispatch.md)。示例用标准库 `ctypes` 调用同一套 C++ 检测器。Python 进程负责选卡、派发任务和消费结果。
 
@@ -48,8 +50,8 @@ ffmpeg -hide_banner -decoders 2>&1 | grep h264_bm
 **迁移样例**提供 C++ 源码、100 帧 H.264 样片、类别表和 SoC 参考结果。在可写目录克隆迁移仓库；设备已有目录时直接进入。后续命令在同一个 Bash 终端执行。
 
 ```bash
-git clone https://github.com/XingTunAI/1684x-soc-to-pcie.git
-cd 1684x-soc-to-pcie
+git clone https://github.com/XingTunAI/bm1684x-soc-to-pcie.git
+cd bm1684x-soc-to-pcie
 KIT="$PWD"
 ```
 
@@ -354,13 +356,13 @@ if (rc != BM_SUCCESS) throw std::runtime_error("D2H failed");
 | 坐标整体偏移 | 核对 letterbox 的缩放比例、补边方向及坐标还原时的取整 |
 | 单帧正确，但视频速度低 | 分开计时取帧、图像桥接、推理、结果回读、画框和编码 |
 
-### 接入 1684X-EP-demo 的单路视频入口
+### 接入 bm1684x-ep-demos 的单路视频入口
 
-完成基础验证后，可使用 [XingTunAI/1684X-EP-demo](https://github.com/XingTunAI/1684X-EP-demo) 的统一入口。设备已部署 EP 时将 EP 设为该工程的绝对路径（例如 `EP=/userdata/1684X-EP-demo`）；首次获取时可克隆到当前用户的主目录，按仓库 README 准备依赖和资源。
+完成基础验证后，可使用 [XingTunAI/bm1684x-ep-demos](https://github.com/XingTunAI/bm1684x-ep-demos) 的统一入口。设备已部署 EP 时将 EP 设为该工程的绝对路径（例如 `EP=/userdata/1684X-EP-demo`）；首次获取时可克隆到当前用户的主目录，按仓库 README 准备依赖和资源。
 
 ```bash
-git clone https://github.com/XingTunAI/1684X-EP-demo.git "$HOME/1684X-EP-demo"
-EP="$HOME/1684X-EP-demo"
+git clone https://github.com/XingTunAI/bm1684x-ep-demos.git "$HOME/bm1684x-ep-demos"
+EP="$HOME/bm1684x-ep-demos"
 git -C "$EP" checkout c55cce64107107703a7ae3d01531a295c86ce650
 ```
 
@@ -376,7 +378,7 @@ bash demos/yolov8/run.sh --devices "$DEV" --streams 1 --duration 10 \
 
 终端打印的目录内，外层 `summary.json` 应为 `completed` 且各卡退出码为 0。卡级目录下的 `stages.csv` 给出测量结果。普通入口会循环播放文件，使用首轮 100 帧与参考结果对齐。
 
-修改检测器时注意链接目标。普通视频入口在 `demos/yolov8/main.cpp`，实际编译的是 `demos/hdmi_wall/detector/yolov8_det.cpp`。同名的 `demos/yolov8/detector/` 用于诊断对照。[EP 构建配置](https://github.com/XingTunAI/1684X-EP-demo/blob/c55cce64107107703a7ae3d01531a295c86ce650/demos/yolov8/CMakeLists.txt)
+修改检测器时注意链接目标。普通视频入口在 `demos/yolov8/main.cpp`，实际编译的是 `demos/hdmi_wall/detector/yolov8_det.cpp`。同名的 `demos/yolov8/detector/` 用于诊断对照。[EP 构建配置](https://github.com/XingTunAI/bm1684x-ep-demos/blob/c55cce64107107703a7ae3d01531a295c86ce650/demos/yolov8/CMakeLists.txt)
 
 ## 5. 实测结果与性能复现
 
