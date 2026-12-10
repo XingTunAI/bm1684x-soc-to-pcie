@@ -2,6 +2,8 @@
 
 本指南适用于 RK3588 Linux ARM64 主机和 BM1684X PCIe 算力卡。本系列当前的算力卡采用 BTB（板对板）连接器，通过 PCIe 与主机通信。装卡数量以本机配置为准，程序按主机实际枚举的设备 ID 选卡。本文以算能 YOLOv8s C++ BMCV 为例，带你在 RK3588 上编译应用、使用原有模型完成推理，再与 SoC 的逐帧结果比对。
 
+如果目的是先看设备能做什么，请运行 [1684X-EP-demo 整机演示](https://github.com/XingTunAI/1684X-EP-demo)。本仓库的 YOLOv8s 样例用于对照两种部署方式的检测结果。迁移自己的工程时，先保存同一段输入在 SoC 上的逐帧输出和启动参数，后续用它核对类别、分数和坐标。
+
 **已有 BM1684X SoC 项目时，先保留原来的 bmodel、预处理参数、类别表和后处理逻辑。** 只要模型与目标芯片和运行时兼容，就可以直接在卡上加载。迁移时优先检查主机依赖、设备号、图像存放位置和输出读取方式。
 
 **配套资料**　[迁移样例源码、样片与实测记录](https://github.com/XingTunAI/1684x-soc-to-pcie) · [获取参考模型的官方下载脚本](https://github.com/sophgo/sophon-demo/blob/1d321406d134ef6cc6a645ed9786454cce9a86f5/sample/YOLOv8_plus_det/scripts/download.sh)
