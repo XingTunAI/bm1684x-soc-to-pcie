@@ -4,7 +4,7 @@
 
 适用平台：RK3588 主机与 BM1684X PCIe 算力卡。示例采用 YOLOv8s，开发语言为 C++ 和 Python。
 
-本指南默认原 SoC 已在使用面向 BM1684X 的算能模型（.bmodel）。沿用同一模型和算法参数，先用一张 PCIe 卡复核结果，再由主机把视频流或离线任务分配到各张卡。首次使用设备时，可先阅读 [BM1684X PCIe EP 使用指南](https://github.com/XingTunAI/bm1684x-ep-demos/blob/master/docs/bm1684x-pcie-ep-guide.md)。
+**从 SoC 切换到 PCIe，必须使用目标主机固件配套的 PCIe SDK 重新编译并链接 C++ 应用。** 原 SoC 上已验证的 BM1684X 模型（.bmodel）可以直接复用。沿用同一模型和算法参数，先用一张 PCIe 卡复核结果，再由主机把视频流或离线任务分配到各张卡。首次使用设备时，可先阅读 [BM1684X PCIe EP 使用指南](https://github.com/XingTunAI/bm1684x-ep-demos/blob/master/docs/bm1684x-pcie-ep-guide.md)。
 
 ## 目录
 

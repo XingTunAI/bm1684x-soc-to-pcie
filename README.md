@@ -82,10 +82,10 @@ bmrt_test --bmodel "$MODEL" --devid "$DEV"
 
 ```bash
 cd "$KIT"
-bash run.sh "$MODEL" "$DEV"
+bash build.sh && bash run.sh "$MODEL" "$DEV"
 ```
 
-首次运行会自动编译。终端打印本次结果目录，最后应显示：
+这里在目标主机上显式运行 build.sh，以当前 PCIe SDK 重新生成 build/detect。编译成功后，run.sh 使用原模型在指定卡上推理并比对结果。终端最后应显示：
 
 ```text
 PASS frames=100 boxes=1062
@@ -105,9 +105,9 @@ PASS frames=100 boxes=1062
 | `bm_mem_mmap_device_mem`、物理地址或指针强转 | 检查封装是否已有 PCIe 分支。自写 CPU 后处理时，先同步，再把输出读入主机内存 | `detector/yolov8_det.cpp` 的 `get_cpu_data` |
 | 模型输入和后处理 | 同一模型沿用颜色顺序、归一化、补边、阈值及坐标还原规则 | `pre_process`、`post_process` |
 
-### 2.1 重新链接主机库
+### 2.1 使用目标主机的 PCIe SDK 重新编译
 
-即使两台板都是 ARM64，也需要用目标主机对应的 SDK 重新构建应用。在样例中，`build.sh` 给出了完整的编译与链接命令。修改源码、切换主机或更换 SDK 后主动重新编译。
+**即使原 SoC 和目标主机都是 ARM64，仍须针对目标 PCIe 环境重新编译、链接主机端程序。** Python 业务若调用本项目的 C++ 共享库，也须在目标环境执行 `bash build.sh python` 重新生成 libport.so。在样例中，`build.sh` 给出了完整的编译与链接命令。修改源码、切换主机或更换 SDK 后主动重新编译。
 
 ```bash
 cd "$KIT"
