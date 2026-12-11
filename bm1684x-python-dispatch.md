@@ -4,7 +4,7 @@
 
 适合已有 C++ 检测器、希望用 Python 接入业务和分配任务的团队。此示例由 Python 标准库 `ctypes` 加载 `libport.so`，库内使用算能 OpenCV、BMCV、BMRuntime 和 BMLib。Python 接收结构化检测框，视频像素和模型张量留在原生处理路径中。
 
-[获取迁移样例源码](https://github.com/XingTunAI/bm1684x-soc-to-pcie) · [环境准备、模型下载与 C++ 底层调用](./README.md)
+[获取迁移样例源码](https://github.com/depthgo/bm1684x-soc-to-pcie) · [环境准备、模型下载与 C++ 底层调用](./README.md)
 
 **只在 1 号卡上运行**，命令行使用 `--devices 1`，Python 函数使用 `device=1`。先用 [Device ID 选卡与核验](./bm1684x-device-id.md) 确认当前主机上有这张卡。下文中的 `device=0` 为示例选值，调用 `detect()` 时必须显式传入设备号。
 
