@@ -1,5 +1,7 @@
 # 用 Python 调用 BM1684X C++ 算法并调度多张 PCIe 卡
 
+[本手册修订记录](algorithm-migration.md#修订记录)
+
 适合已有 C++ 检测器、希望用 Python 接入业务和分配任务的团队。此示例由 Python 标准库 `ctypes` 加载 `libport.so`，库内使用算能 OpenCV、BMCV、BMRuntime 和 BMLib。Python 接收结构化检测框，视频像素和模型张量留在原生处理路径中。
 
 [获取迁移样例源码](https://github.com/XingTunAI/bm1684x-soc-to-pcie) · [环境准备、模型下载与 C++ 底层调用](./README.md)

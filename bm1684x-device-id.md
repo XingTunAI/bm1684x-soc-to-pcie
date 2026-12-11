@@ -1,5 +1,7 @@
 # BM1684X 如何指定 Device ID 并确认实际使用的卡
 
+[本手册修订记录](algorithm-migration.md#修订记录)
+
 **指定 1 号卡时，先确认 RK3588 上存在 `/dev/bm-sophon1`，再把整数 `1` 传给所用接口。** 本文以 RK3588 加两张 BM1684X 卡为例，样例包目录为 `bm1684x-soc-to-pcie`。
 
 [C++ 迁移与模型准备](./README.md) · [Python 调用与多卡调度](./bm1684x-python-dispatch.md)

@@ -1,5 +1,7 @@
 # BM1684X 算法从 SoC 迁移到 PCIe 算力卡
 
+[本手册修订记录](algorithm-migration.md#修订记录)
+
 本指南适用于 RK3588 Linux ARM64 主机和 BM1684X PCIe 算力卡。本次验证使用 BTB（板对板）算力卡，通过 PCIe 与 RK3588 主机通信。装卡数量以本机配置为准，程序按主机实际枚举的设备 ID 选卡。本文以算能 YOLOv8s C++ BMCV 为例，带你在 RK3588 上编译应用、使用原有模型完成推理，再与 SoC 的逐帧结果比对。
 
 [迁移手册目录](algorithm-migration.md) · [下载完整 PDF](bm1684x-soc-to-pcie.pdf)
